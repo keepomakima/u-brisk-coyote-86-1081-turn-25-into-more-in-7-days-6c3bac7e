@@ -24,15 +24,17 @@ import sys
 TEXT = "Buy a $10 squeegee, $5 bucket, $3 soap and $7 cloths: $25. Wash windows at $20 a house; ten houses in seven days is $200. Start tonight: knock on ten doors on your street and book tomorrow's first three."
 
 OUTPUT_DIR = "/output"
-ENTRY_PATH = "/output/entry.txt"
+ENTRY_FILENAME = "entry.txt"
+MAX_ENTRY_LENGTH = 240
+ENTRY_PATH = os.path.join(OUTPUT_DIR, ENTRY_FILENAME)
 
 
 def validate_entry(text: str) -> int:
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 240 characters
     # (this bounty's limit), counted as Unicode code points, and not
     # only white space.
-    if not (1 <= len(text) <= 240):
-        print(f"entry length {len(text)} outside 1-240", file=sys.stderr)
+    if not (1 <= len(text) <= MAX_ENTRY_LENGTH):
+        print(f"entry length {len(text)} outside 1-{MAX_ENTRY_LENGTH}", file=sys.stderr)
         return 1
     if not text.strip():
         print("entry is only white space", file=sys.stderr)
